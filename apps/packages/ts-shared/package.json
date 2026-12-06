@@ -1,0 +1,11 @@
+{
+  "name": "@guesbook/ts-shared",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "schemas.ts",
+  "types": "schemas.ts",
+  "dependencies": {
+    "zod": "^4.3.6"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "guesbook-workers",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "db:seed": "wrangler d1 execute DB --local --file=./db/seed.sql",
+    "db:seed:remote": "wrangler d1 execute DB --remote --file=./db/seed.sql",
+    "db:reset": "bash ./scripts/reset-db.sh",
+    "test:smoke": "bash ./scripts/smoke.sh"
+  },
+  "dependencies": {
+    "hono": "^4.13.23",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260623.1",
+    "typescript": "~5.9.3",
+    "wrangler": "4.104.0"
+  }
+}

@@ -1,0 +1,3 @@
+ADMIN_TOKEN=webmaster-1999
+# En local desactivamos la espera entre firmas para poder probar rápido.
+RATE_LIMIT_SECONDS=0

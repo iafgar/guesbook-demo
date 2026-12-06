@@ -1,0 +1,36 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "guesbook-demo",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-30",
+
+  // Un solo Worker sirve la API y el build del SPA. El SPA se genera con
+  // `npm run build` en apps/react-desktop.
+  "assets": {
+    "directory": "../react-desktop/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Límites anti-spam. En local se pueden desactivar desde .dev.vars con
+  // RATE_LIMIT_SECONDS=0.
+  "vars": {
+    "RATE_LIMIT_SECONDS": "30",
+    "RATE_LIMIT_PER_DAY": "50",
+    "IP_HASH_SALT": "guesbook-demo-salt"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "guesbook-demo",
+      // Placeholder para desarrollo local. Para deploy real:
+      // `wrangler d1 create guesbook-demo` y pega aquí el database_id.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+
+  "dev": {
+    "port": 3000
+  }
+}
