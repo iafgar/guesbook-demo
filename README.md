@@ -51,6 +51,10 @@ el valor de `ADMIN_TOKEN` en `apps/workers/.dev.vars` (por defecto
 > `.dev.vars` está ignorado por git. Si no existe, cópialo desde
 > `apps/workers/.dev.vars.example`.
 
+> Si cambias `database_name` o `database_id` en `wrangler.jsonc`, la base local
+> se considera otra distinta y aparece vacía. Vuelve a ejecutar
+> `npm run db:migrate` y `npm run db:seed`.
+
 ## Scripts
 
 | Comando | Qué hace |
